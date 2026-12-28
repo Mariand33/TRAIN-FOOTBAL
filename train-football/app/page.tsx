@@ -74,6 +74,7 @@ export default function Home() {
  const [sponsorsDB, setSponsorsDB] = useState<any[]>([]);
  const [campusStaffDB, setCampusStaffDB] = useState<any[]>([]);
  const [novedadesDB, setNovedadesDB] = useState<any[]>([]);
+ const [bannerDB, setBannerDB] = useState<any>(null);
  const [profesionalSeleccionado, setProfesionalSeleccionado] = useState<any>(null);
  const [menuAbierto, setMenuAbierto] = useState(false);
 
@@ -118,7 +119,7 @@ useEffect(() => {
   async function cargarNovedades() {
     const { data, error } = await supabase
       .from("novedades_train_football")
-      .select("id, titulo, subtitulo, contenido, imagen_url, media_url, media_tipo, publicada, created_at")
+      .select("id, titulo, subtitulo, contenido, imagen_url, media_url, media_urls, media_tipo, publicada, created_at")
       .eq("publicada", true)
       .order("created_at", { ascending: false });
 
@@ -135,11 +136,30 @@ useEffect(() => {
       contenido: n.contenido || "",
       destino: "#novedades",
       imagen: n.media_url || n.imagen_url || "",
+      imagenes: n.media_urls?.length ? n.media_urls : (n.media_url || n.imagen_url ? [n.media_url || n.imagen_url] : []),
       media_tipo: n.media_tipo || "imagen",
     })));
   }
 
   cargarNovedades();
+
+  async function cargarBanner() {
+    const { data, error } = await supabase
+      .from("banner_principal")
+      .select("etiqueta, titulo, descripcion, boton_texto, boton_url")
+      .eq("activo", true)
+      .limit(1)
+      .maybeSingle();
+
+    if (error) {
+      console.error("Error al cargar banner principal:", error.message);
+      return;
+    }
+
+    if (data) setBannerDB(data);
+  }
+
+  cargarBanner();
 }, []);
 
 const fundadoresDB = integrantes.filter(p =>
@@ -272,29 +292,30 @@ return (
   <div className="relative z-10 mx-auto flex max-w-7xl flex-col items-center justify-between gap-7 px-6 py-10 text-center md:flex-row md:px-12 md:text-left">
     <div className="max-w-3xl">
       <span className="inline-flex rounded-full bg-amber-300 px-4 py-2 text-xs font-black tracking-widest text-[#080d1b] shadow-lg shadow-amber-300/20">
-        DICIEMBRE 2026 · INSCRIPCIONES ABIERTAS
+        {bannerDB?.etiqueta || "TRAIN FOOTBALL"}
       </span>
       <h2 className="mt-4 text-3xl font-black leading-tight md:text-5xl">
-        JORNADA PRESENCIAL
-        <span className="block text-amber-300">TRAIN Football</span>
+        {bannerDB?.titulo || "Formación y actualización futbolística"}
       </h2>
       <p className="mt-4 text-base leading-7 text-gray-200 md:text-lg">
-        Formación, actualización y herramientas para entrenadores y profesionales del fútbol.
+        {bannerDB?.descripcion || "Capacitación, herramientas y conocimientos para entrenadores y profesionales del fútbol."}
       </p>
-      <div className="mt-5 flex flex-col items-center gap-3 sm:flex-row md:items-center">
-        <img src="/images/escudo-banco-provincia.png" alt="Club Atlético Banco Provincia" className="h-16 w-16 rounded-lg bg-white p-1.5 object-contain shadow-lg" />
-        <p className="text-sm font-bold leading-6 text-white">
-          Club Atlético Banco Provincia<br />
-          <span className="text-amber-300">Zonal Bahía Blanca</span>
-        </p>
-      </div>
     </div>
+
     <div className="w-full md:hidden">
-      <img src="/images/botin-control-transparente.webp" alt="" aria-hidden="true" className="h-40 w-full object-contain opacity-90" />
+      <img
+        src="/images/botin-control-transparente.webp"
+        alt=""
+        aria-hidden="true"
+        className="h-40 w-full object-contain opacity-90"
+      />
     </div>
-    <a href="/capacitacion"
-      className="shrink-0 rounded-full bg-amber-300 px-8 py-5 text-base font-black text-[#080d1b] shadow-lg shadow-amber-300/20 transition duration-300 hover:scale-105 hover:bg-amber-200 hover:shadow-amber-300/40">
-      INSCRIPCIONES ABIERTAS →
+
+    <a
+      href={bannerDB?.boton_url || "/capacitacion"}
+      className="shrink-0 rounded-full bg-amber-300 px-8 py-5 text-base font-black text-[#080d1b] shadow-lg shadow-amber-300/20 transition duration-300 hover:scale-105 hover:bg-amber-200 hover:shadow-amber-300/40"
+    >
+      {bannerDB?.boton_texto || "CONOCÉ NUESTRAS PROPUESTAS"} →
     </a>
   </div>
 </section>
@@ -590,9 +611,15 @@ return (
             <article key={item.id} className="overflow-hidden rounded-2xl border border-white/10 bg-[#10182a]">
               {item.media_tipo === "video" && item.imagen ? (
                 <video src={item.imagen} controls className="max-h-[520px] w-full bg-black object-contain" />
-              ) : item.imagen ? (
-                <img src={item.imagen} alt={item.titulo} loading="lazy"
-                  className="mx-auto max-h-[520px] w-full object-contain bg-black" />
+              ) : item.imagenes?.length ? (
+                <div className="grid grid-cols-1 gap-3 bg-black p-3 sm:grid-cols-2">
+                  {item.imagenes.map((url: string, index: number) => (
+                    <img key={index} src={url}
+                      alt={`${item.titulo} - fotografía ${index + 1}`}
+                      loading="lazy"
+                      className="max-h-[520px] w-full rounded-lg object-contain" />
+                  ))}
+                </div>
               ) : null}
 
               <div className="p-6 md:p-8">
