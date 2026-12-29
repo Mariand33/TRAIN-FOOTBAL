@@ -29,6 +29,13 @@ const modulos = [
     color: "#d97706",
   },
   {
+    titulo: "Galería del Campus",
+    descripcion: "Subir, ordenar, publicar y administrar las fotografías de los entrenamientos.",
+    destino: "/admin/galeria",
+    icono: "📸",
+    color: "#0d9488",
+  },
+  {
     titulo: "Animaciones",
     descripcion: "Crear categorías y subir videos, GIF e imágenes.",
     destino: "/admin/animaciones",
