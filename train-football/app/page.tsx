@@ -412,10 +412,7 @@ return (
             <p className="mt-4 leading-7 text-gray-300">Es un espacio especialmente diseñado para que los niños desarrollen y mejoren sus habilidades deportivas en el fútbol. Los participantes reciben entrenamiento dirigido por profesionales, enfocado en los aspectos técnicos, tácticos y condicionales, con el juego como primer principio.</p>
             <p className="mt-4 leading-7 text-gray-300">También se trabajan valores fundamentales para su formación: el trabajo en equipo, la disciplina y la responsabilidad.</p>
             <p className="mt-4 font-semibold leading-7 text-amber-300">Celebramos 10 años de formación y capacitación con un evento de especial significado.</p>
-          </div><div className="mt-4 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
-          <img src="/images/escudo-banco-provincia.png" alt="Escudo del Club Atlético Banco Provincia" className="w-32 rounded-xl bg-white p-2 object-contain shadow-lg" />
-          <p className="text-base font-bold leading-7 text-white">Club Atlético Banco Provincia<br />Zonal Bahía Blanca</p>
-        </div><ul className="mt-7 space-y-3 text-gray-300"><li>— Trabajo técnico-táctico</li><li>— Preparación física contextualizada</li><li>— Prevención y nutrición</li><li>— Análisis de video</li></ul></div>
+          </div><ul className="mt-7 space-y-3 text-gray-300"><li>— Trabajo técnico-táctico</li><li>— Preparación física contextualizada</li><li>— Prevención y nutrición</li><li>— Análisis de video</li></ul></div>
       </div>
       <div className="mt-14 border-t border-white/10 pt-10">
         <p className="text-sm font-bold uppercase tracking-[0.25em] text-violet-300">Equipo a cargo</p>
