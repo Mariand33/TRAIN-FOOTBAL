@@ -47,17 +47,17 @@ const entrenamientos = [
 
 const novedades = [
   {
-    categoria: "CAMPUS 2026",
-    titulo: "Cuatro jornadas de formación en Bahía Blanca",
-    texto: "Del 7 al 10 de diciembre. Categorías 2011, 2012, 2013 y 2014.",
+    categoria: "CAMPUS",
+    titulo: "Experiencias de formación en cancha",
+    texto: "Entrenamiento, aprendizaje y desarrollo futbolístico.",
     destino: "#campus",
     imagen: "/images/train-fotos/Campus%202026.png",
   },
   {
     categoria: "CAPACITACIÓN",
-    titulo: "Jornada teórico-práctica",
-    texto: "Un espacio de actualización para entrenadores y profesionales del fútbol.",
-    destino: "#jornada",
+    titulo: "Organizá una jornada de formación",
+    texto: "Propuestas de capacitación para clubes, entrenadores y profesionales del fútbol.",
+    destino: "#organiza-jornada",
     imagen: "/images/train-fotos/Grupo%20de%20entrenamiento.png",
   },
   {
@@ -198,11 +198,10 @@ return (
     </a>
 
     <nav className="hidden items-center gap-5 text-sm text-gray-300 lg:flex">
-      <a href="/capacitacion" className="rounded-full bg-amber-400 px-4 py-2 font-bold text-[#080d1b]">Jornada Presencial</a>
       <a href="#nosotros">Nosotros</a>
       <a href="#staff">Staff</a>
       <a href="#campus">Campus</a>
-      <a href="#jornada">Jornada Presencial</a>
+      <a href="#organiza-jornada">Organizá una jornada</a>
       <a href="#cursos">Cursos</a>
       <a href="/materiales">Materiales</a>
       <a href="/animaciones">Ejercicios de Animación</a>
@@ -228,11 +227,10 @@ return (
     <nav className="border-t border-white/10 bg-[#080d1b] px-6 py-5 lg:hidden">
       <div className="flex flex-col gap-4 text-sm font-semibold text-white">
         {[
-          ["Jornada Presencial", "/capacitacion"],
           ["Nosotros", "#nosotros"],
           ["Staff", "#staff"],
           ["Campus", "#campus"],
-          ["Jornada Presencial", "#jornada"],
+          ["Organizá una jornada", "#organiza-jornada"],
           ["Cursos", "#cursos"],
           ["Materiales", "/materiales"],
           ["Ejercicios de Animación", "/animaciones"],
@@ -331,12 +329,14 @@ return (
       />
     </div>
 
-    <a
-      href={bannerDB?.boton_url || "/capacitacion"}
-      className="shrink-0 rounded-full bg-amber-300 px-8 py-5 text-base font-black text-[#080d1b] shadow-lg shadow-amber-300/20 transition duration-300 hover:scale-105 hover:bg-amber-200 hover:shadow-amber-300/40"
-    >
-      {bannerDB?.boton_texto || "CONOCÉ NUESTRAS PROPUESTAS"} →
-    </a>
+    {bannerDB?.boton_texto?.trim() && bannerDB?.boton_url?.trim() && (
+      <a
+        href={bannerDB.boton_url}
+        className="shrink-0 rounded-full bg-amber-300 px-8 py-5 text-base font-black text-[#080d1b] shadow-lg shadow-amber-300/20 transition duration-300 hover:scale-105 hover:bg-amber-200 hover:shadow-amber-300/40"
+      >
+        {bannerDB.boton_texto} →
+      </a>
+    )}
   </div>
 </section>
 
@@ -349,7 +349,7 @@ return (
             <p className="mb-5 text-sm font-bold uppercase tracking-[0.3em] text-gray-200">Formación · Capacitación · Metodología</p>
             <h1 className="text-5xl font-black leading-[1.04] tracking-tight md:text-7xl">Una década<br /><span className="text-amber-300">formando fútbol.</span></h1>
             <p className="mt-7 max-w-xl text-lg leading-8 text-gray-200">Diez años de trabajo en la formación futbolística, la capacitación profesional y el desarrollo de una comprensión integral del juego.</p>
-            <div className="mt-9 flex flex-wrap gap-4"><a href="#jornada" className="rounded-full bg-amber-300 px-6 py-4 font-extrabold text-[#080d1b] hover:bg-amber-200">Jornada Presencial</a><a href="#campus" className="rounded-full border border-white/50 px-6 py-4 font-bold hover:bg-white/10">Conocé la experiencia del Campus 2026</a></div>
+            <div className="mt-9 flex flex-wrap gap-4"><a href="#organiza-jornada" className="rounded-full bg-amber-300 px-6 py-4 font-extrabold text-[#080d1b] hover:bg-amber-200">Organizá una jornada</a><a href="#campus" className="rounded-full border border-white/50 px-6 py-4 font-bold hover:bg-white/10">Conocé la experiencia del Campus</a></div>
           </div>
           <div className="flex flex-col items-center justify-center"><img src={`${base}10%20a%C3%B1os%20transparentes.png`} alt="Diez años de TRAIN Football" className="hero-emblem-float w-52 object-contain drop-shadow-2xl md:w-64" /><p className="mt-5 text-center text-xs font-bold uppercase tracking-[0.3em] text-amber-200">En búsqueda de la excelencia</p></div>
         </div>
@@ -482,17 +482,6 @@ return (
         </div>
       )}
       </section>
-
-      <section id="jornada" className="border-y border-white/10 bg-[#10182a] py-20"><div className="mx-auto grid max-w-7xl gap-10 px-6 md:grid-cols-[1fr_0.8fr] md:items-center md:px-12">
-        <div><p className="text-sm font-bold uppercase tracking-[0.25em] text-violet-300">Formación para entrenadores</p><h2 className="mt-4 text-4xl font-black md:text-5xl">Jornada teórico-práctica</h2><p className="mt-5 text-lg leading-8 text-gray-300">Un espacio de capacitación para profundizar en la metodología de entrenamiento, el modelo de juego y la preparación del futbolista.</p>
-          <div className="mt-4 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
-            <img src="/images/escudo-banco-provincia.png" alt="Escudo del Club Atlético Banco Provincia" className="w-32 rounded-xl bg-white p-2 object-contain shadow-lg" />
-            <p className="text-base font-bold leading-7 text-white">Club Atlético Banco Provincia<br />Zonal Bahía Blanca</p>
-          </div><a href="https://wa.link/qb0ao7" className="mt-7 inline-flex rounded-full border border-white/30 px-6 py-3 font-bold hover:bg-white/10">Conocé nuestra experiencia</a>
-          </div>
-        <img src="/images/05-capacitacion-circular.png" alt="Capacitaciones TRAIN Football" className="mx-auto h-64 w-64 rounded-full object-contain" loading="lazy" />
-      </div></section>
-
 
       <section id="organiza-jornada" className="border-b border-amber-300/20 bg-gradient-to-br from-[#151d38] via-[#10182a] to-[#080d1b] px-6 py-20 md:px-12">
         <div className="mx-auto max-w-5xl text-center">
@@ -800,21 +789,7 @@ return (
 </div></footer>
       <a href="https://wa.link/qb0ao7" target="_blank" rel="noreferrer" aria-label="Contactar a TRAIN Football por WhatsApp" className="fixed bottom-5 right-5 z-50 rounded-full bg-green-500 px-5 py-4 font-bold text-white shadow-lg hover:bg-green-400">WhatsApp ↗</a>
 
-      <section id="inscripcion-capacitacion" className="bg-[#10182a] px-6 py-14 text-center">
-        <p className="text-sm font-bold uppercase tracking-[0.25em] text-violet-300">
-          Formación profesional
-        </p>
-        <h2 className="mt-3 text-3xl font-black md:text-4xl">
-          Capacitate con TRAIN Football
-        </h2>
-        <p className="mx-auto mt-4 max-w-2xl text-gray-300">
-          Inscribite a nuestras propuestas de capacitación y seguí creciendo en el fútbol.
-        </p>
-        <a href="/capacitacion"
-          className="mt-7 inline-flex rounded-full bg-amber-400 px-8 py-4 font-black text-[#080d1b] transition hover:bg-amber-300">
-          CAPACITACIÓN · INSCRIBIRME
-        </a>
-      </section>
+
     </main>
   );
 }
